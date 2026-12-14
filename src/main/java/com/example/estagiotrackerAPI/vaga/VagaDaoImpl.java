@@ -83,17 +83,21 @@ public class VagaDaoImpl implements VagaDAO{
         return jdbcTemplate.query(sql, params, vagaRowMapper);
     }
 
+    private String tratarVazios(String valor) {
+        return (valor == null || valor.isBlank()) ? null : valor;
+    }
+
     @Override
     public void atualizar(Vaga entidade) {
-        String sql = "UPDATE vagas SET nome_empresa = :nome_empresa, nome_vaga = :nome_vaga, salario = :salario, status_kanban = :status_kanban, modelo = :modelo, descricao = :descricao WHERE id = :id";
+        String sql = "UPDATE vagas SET nome_empresa = COALESCE(:nome_empresa, nome_empresa), nome_vaga = COALESCE(:nome_vaga, nome_vaga), salario = COALESCE(:salario, salario), status_kanban = COALESCE(:status_kanban, status_kanban), modelo = COALESCE(:modelo, modelo), descricao = COALESCE(:descricao, descricao) WHERE id = :id";
 
         MapSqlParameterSource params = new MapSqlParameterSource()
-                .addValue("nome_empresa", entidade.getNomeEmpresa())
-                .addValue("nome_vaga", entidade.getNomeVaga())
+                .addValue("nome_empresa", tratarVazios(entidade.getNomeEmpresa()))
+                .addValue("nome_vaga", tratarVazios(entidade.getNomeVaga()))
                 .addValue("salario", entidade.getSalario())
-                .addValue("status_kanban", entidade.getStatusKanban())
-                .addValue("modelo", entidade.getModelo())
-                .addValue("descricao", entidade.getDescricao())
+                .addValue("status_kanban", tratarVazios(entidade.getStatusKanban()))
+                .addValue("modelo", tratarVazios(entidade.getModelo()))
+                .addValue("descricao", tratarVazios(entidade.getDescricao()))
                 .addValue("id", entidade.getId());
 
         jdbcTemplate.update(sql, params);
