@@ -76,12 +76,12 @@ public class VagaController {
     @Operation(summary = "Atualizar vaga", description = "Atualizar uma vaga do sistema")
     public ResponseEntity<String> atualizarVaga(
             @RequestParam Long id,
-            @RequestParam String nomeEmpresa,
-            @RequestParam String nomeVaga,
-            @RequestParam BigDecimal salario,
-            @RequestParam String statusKanban,
-            @RequestParam String modelo,
-            @RequestParam String descricao) {
+            @RequestParam(required = false) String nomeEmpresa,
+            @RequestParam(required = false) String nomeVaga,
+            @RequestParam(required = false) BigDecimal salario,
+            @RequestParam(required = false) String statusKanban,
+            @RequestParam(required = false) String modelo,
+            @RequestParam(required = false) String descricao) {
 
         Vaga vaga = Vaga.builder()
                 .id(id)
