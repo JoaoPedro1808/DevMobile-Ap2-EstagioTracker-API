@@ -46,7 +46,12 @@ public class UsuarioController {
 
     @PutMapping("/atualizar-usuario")
     @Operation(summary = "Atualizar um usuario", description = "Atualizar um usuario do sistema")
-    public ResponseEntity<String> atualizarUsuario(@RequestParam Long id, @RequestParam String nome, @RequestParam String email, @RequestParam String senha) {
+    public ResponseEntity<String> atualizarUsuario(
+            @RequestParam Long id,
+            @RequestParam(required = false) String nome,
+            @RequestParam(required = false) String email,
+            @RequestParam String senha) {
+
         Usuario usuario = Usuario.builder()
                 .id(id)
                 .nome(nome)
