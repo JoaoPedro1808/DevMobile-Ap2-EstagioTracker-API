@@ -50,14 +50,18 @@ public class UsuarioDaoImpl implements UsuarioDAO {
         return jdbcTemplate.query(sql, usuarioRowMapper);
     }
 
+    private String tratarVazios(String valor) {
+        return (valor == null || valor.isBlank()) ? null : valor;
+    }
+
     @Override
     public void atualizar(Usuario entidade) {
-        String sql = "UPDATE usuarios SET nome = :nome, email = :email, senha = :senha WHERE id = :id";
+        String sql = "UPDATE usuarios SET nome = COALESCE(:nome, nome), email = COALESCE(:email, email), senha = COALESCE(:senha, senha) WHERE id = :id";
 
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("id", entidade.getId())
-                .addValue("nome", entidade.getNome())
-                .addValue("email", entidade.getEmail())
+                .addValue("nome", tratarVazios(entidade.getNome()))
+                .addValue("email", tratarVazios(entidade.getEmail()))
                 .addValue("senha", entidade.getSenha());
 
         jdbcTemplate.update(sql, params);
